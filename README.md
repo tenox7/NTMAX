@@ -84,7 +84,6 @@ build/build-all.sh                       # everything, to obj/3max-disk.img (-n 
 build/build-gxemul.sh                    # gxemul (needs SDL2)
 build/decstation-image.sh                # obj/ntmax-decstation.tar.gz: a disk for real machines
 IMG=DISK build/portable-gxemul-image.sh  # obj/ntmax-gxemul.tar.gz: gxemul for macOS, Linux, Windows + DISK
-build/ntsdk.sh [-w] PROG.exe FILE.c...   # your own program, with tenox7/ntsdk (LIB=ntmax-lib from osarchive, or the build's libraries)
 ```
 
 ## Run
@@ -101,3 +100,23 @@ MODEL=3min build/run.sh       # a 5000/1xx (MODEL=3maxplus: a 5000/240)
   default configuration, Set default environment, Add a boot selection.
 - With gxemul's own PROM, each restart ends gxemul: start it again.
 - The LK201 has no Esc key: F11 is Esc.
+
+## Your own programs
+
+Build programs for NTMAX on macOS or Linux, with Docker. No MIPS machine is
+necessary.
+
+1. Get the compiler: `docker pull tenox7/ntsdk`
+   ([ntsdk](https://github.com/tenox7/ntsdk) has the compilers of Windows NT).
+2. Get the NTMAX libraries:
+   [ntmax-lib.tar.gz](https://files.42718.net/mirror/tenox/os/winnt/Installmedia/ntmax/ntmax-lib.tar.gz).
+   Unpack it.
+3. Get the script: `git clone https://github.com/tenox7/NTMAX`
+4. In the folder of your sources, run
+   `LIB=/full/path/ntmax-lib NTMAX/build/ntsdk.sh hello.exe hello.c`.
+   Add `-w` for a Windows program (`WinMain`).
+5. Copy `hello.exe` to NTMAX and run it.
+
+The script compiles with Visual C++ 2.0 for MIPS and its hidden switch
+`/QMR3000`, which makes R3000 code. Then it links with the NTMAX libraries
+and marks the program as an R3000 program.
