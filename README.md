@@ -82,6 +82,7 @@ build/build-all.sh                       # everything, to obj/3max-disk.img (-n 
 build/build-gxemul.sh                    # gxemul (needs SDL2)
 build/decstation-image.sh                # obj/ntmax-decstation.tar.gz: a disk for real machines
 IMG=DISK build/portable-gxemul-image.sh  # obj/ntmax-gxemul.tar.gz: gxemul for macOS, Linux, Windows + DISK
+build/ntsdk.sh [-w] PROG.exe FILE.c...   # your own program, with tenox7/ntsdk and the build's libraries
 ```
 
 ## Run
