@@ -1,5 +1,7 @@
 # NTMAX — Windows NT 3.5 on the DECstation 5000/200
 
+![NTMAX in gxemul: Program Manager, Windows NT Diagnostics, ntfetch, Minesweeper and RISCoban](screenshot.png)
+
 Based on a true story: in 1992 Alexandre Bronstein showed Windows NT running
 on a DECstation 5000/200, in his talk
 [Windows NT: what is it technologically/strategically?](https://youtu.be/bMJIhN4xCro?t=4948)
