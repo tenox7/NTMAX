@@ -13,7 +13,9 @@
 #  -Ifolder).
 #
 #  The compiler makes R3000 code with its hidden switch /QMR3000, as C900
-#  does for the rest of NTMAX.  The program links with the C library
+#  does for the rest of NTMAX; tools/ntsdk/winbase.h keeps it from putting
+#  ll and sc (MIPS II) in place of the calls of InterlockedIncrement,
+#  InterlockedDecrement and InterlockedExchange.  The program links with the C library
 #  (libc.lib) and the import libraries of the NTMAX build, not with those of
 #  the SDK (R4000 code): build-crt.sh and build-image.sh put them in
 #  $SHARE/out (vm.sh).  LIB=FOLDER takes them from FOLDER instead.  A
@@ -64,7 +66,7 @@ sdk() {
 	log=$(mktemp)
 	st=0
 	docker run --rm --pull never --network none -v "$PWD":/src -v "$libdir":/ntmaxlib:ro \
-		"$image" nt35 mips "$@" > "$log" 2>&1 || st=$?
+		-v "$here/tools/ntsdk":/ntmaxinc:ro "$image" nt35 mips "$@" > "$log" 2>&1 || st=$?
 	tr -d '\r' < "$log" | grep -v '^[^ ]*\.c$' || true
 	rm -f "$log"
 	return $st
@@ -75,7 +77,7 @@ inputs=
 for f in "$@"; do
 	case $f in
 	*.c|*.C)
-		sdk cl -nologo -c -Ox -W3 -DWIN32 /QMR3000 $CFLAGS "$f"
+		sdk cl -nologo -c -Ox -W3 -DWIN32 /QMR3000 -I/ntmaxinc $CFLAGS "$f"
 		inputs="$inputs ${f%.*}.obj" ;;
 	*.rc|*.RC)
 		sdk rc -r -fo "${f%.*}.res" "$f"
